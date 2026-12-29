@@ -39,7 +39,7 @@ jobs:
       - name: Check core library
         shell: bash
         run: |
-          rc=0; odin check odin/uib > check.log 2>&1 || rc=$?
+          rc=0; odin check odin/uib -no-entry-point > check.log 2>&1 || rc=$?
           cat check.log
           { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
@@ -99,7 +99,7 @@ jobs:
         shell: bash
         run: |
           odin version
-          rc=0; odin check odin/uib > check.log 2>&1 || rc=$?
+          rc=0; odin check odin/uib -no-entry-point > check.log 2>&1 || rc=$?
           cat check.log
           { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
@@ -120,7 +120,7 @@ jobs:
           : > check2.log; rc=0
           for pkg in odin/platform_windows odin/examples/counter odin/examples/scene_dump odin/ffi; do
             echo "== odin check $pkg" >> check2.log
-            odin check "$pkg" >> check2.log 2>&1 || rc=$?
+            odin check "$pkg" -no-entry-point >> check2.log 2>&1 || rc=$?
           done
           cat check2.log
           { echo '### odin check platform_windows+examples+ffi'; echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

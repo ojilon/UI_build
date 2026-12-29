@@ -8,7 +8,7 @@ Write-Host "== odin version =="
 odin version
 
 Write-Host "== check + test core library =="
-odin check odin/uib
+odin check odin/uib -no-entry-point
 odin test odin/uib
 
 Write-Host "== build examples =="

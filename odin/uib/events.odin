@@ -21,6 +21,7 @@ Interactive :: proc(w: ^Widget) -> bool {
 	case .Box, .Column, .Row, .Text, .Spacer, .Divider:
 		return false
 	}
+	return false // unreachable (switch is exhaustive); keeps the checker happy
 }
 
 // widget_at_point returns the deepest interactive widget under p, or nil.

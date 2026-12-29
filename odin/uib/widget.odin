@@ -34,6 +34,11 @@ Widget_Kind :: enum {
 
 Handler :: proc(data: rawptr)
 
+// Change_Handler additionally receives the widget that changed, so a text
+// input's new string (or a slider's new value) can be copied into app
+// state before the next rebuild replaces the tree.
+Change_Handler :: proc(data: rawptr, w: ^Widget)
+
 Widget :: struct {
 	kind: Widget_Kind,
 	id: u32,
@@ -70,7 +75,7 @@ Widget :: struct {
 
 	on_click: Handler,
 	on_click_data: rawptr,
-	on_change: Handler,
+	on_change: Change_Handler,
 	on_change_data: rawptr,
 
 	children: [dynamic]^Widget,
