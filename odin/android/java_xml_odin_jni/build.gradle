@@ -1,0 +1,4 @@
+// Root build file (Scaffold Studio template shape, concrete values).
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
