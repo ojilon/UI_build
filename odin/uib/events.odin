@@ -93,6 +93,7 @@ dispatch_pointer_press :: proc(app: ^App, p: Point) -> bool {
 	case .Box, .Column, .Row, .Text, .Spacer, .Divider:
 		return false
 	}
+	return false // unreachable (switch is exhaustive); keeps the checker happy
 }
 
 // dispatch_key routes a key. ch is the typed rune for character input

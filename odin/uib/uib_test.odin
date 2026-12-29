@@ -260,7 +260,7 @@ name_view :: proc(app: ^App) {
 	root := column()
 	set_padding_all(root, 16)
 	set_gap(root, 8)
-	input := text_input(string(s.buf))
+	input := text_input(string(s.buf[:]))
 	input.cursor = clamp(s.cursor, 0, rune_count(string(s.buf[:])))
 	set_on_change(input, name_changed, s)
 	add_child(root, input)
