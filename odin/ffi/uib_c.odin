@@ -23,16 +23,21 @@ uibuild_version :: proc "c" () -> cstring {
 	return "0.1.0"
 }
 
+// Named update procs (not inline literals): Odin infers Signal($T) from a
+// concrete proc type, which keeps signal_update calls simple.
+inc_int :: proc(v: int) -> int { return v + 1 }
+dec_int :: proc(v: int) -> int { return v - 1 }
+
 State :: struct {
 	count: ^uib.Signal(int),
 }
 
 inc :: proc(data: rawptr) {
-	uib.signal_update((^State)(data).count, proc(v: int) -> int { return v + 1 })
+	uib.signal_update((^State)(data).count, inc_int)
 }
 
 dec :: proc(data: rawptr) {
-	uib.signal_update((^State)(data).count, proc(v: int) -> int { return v - 1 })
+	uib.signal_update((^State)(data).count, dec_int)
 }
 
 reset :: proc(data: rawptr) {

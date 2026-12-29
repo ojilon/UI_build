@@ -9,18 +9,23 @@ import "core:testing"
 // size, then click buttons and press keys exactly where a user would.
 // Run with: odin test odin/uib
 
+// Named update procs (not inline literals): Odin infers Signal($T) from a
+// concrete proc type, which keeps signal_update calls simple.
+inc_int :: proc(v: int) -> int { return v + 1 }
+dec_int :: proc(v: int) -> int { return v - 1 }
+
 Counter_State :: struct {
 	count: ^Signal(int),
 }
 
 counter_inc :: proc(data: rawptr) {
 	s := (^Counter_State)(data)
-	signal_update(s.count, proc(v: int) -> int { return v + 1 })
+	signal_update(s.count, inc_int)
 }
 
 counter_dec :: proc(data: rawptr) {
 	s := (^Counter_State)(data)
-	signal_update(s.count, proc(v: int) -> int { return v - 1 })
+	signal_update(s.count, dec_int)
 }
 
 counter_reset :: proc(data: rawptr) {
@@ -144,8 +149,8 @@ test_signal_get_set_update :: proc(t: ^testing.T) {
 	n := signal_new(int, 0)
 	defer free(n)
 	testing.expect(t, signal_get(n) == 0)
-	signal_update(n, proc(v: int) -> int { return v + 1 })
-	signal_update(n, proc(v: int) -> int { return v + 1 })
+	signal_update(n, inc_int)
+	signal_update(n, inc_int)
 	testing.expect(t, signal_get(n) == 2)
 	signal_set(n, 7)
 	testing.expect(t, signal_get(n) == 7)
