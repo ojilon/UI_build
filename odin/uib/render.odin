@@ -362,8 +362,9 @@ widget_kind_name :: proc(kind: Widget_Kind) -> string {
 	return "box"
 }
 
-// write_num writes a float with one decimal place trimmed ("360", "49.5").
-// Done by hand so the JSON never depends on fmt float verb quirks.
+// write_num writes a float rounded to two decimals, trimmed ("360",
+// "49.5", "92.75"). Done by hand so the JSON never depends on fmt float
+// verb quirks, and so webtest/scene.json compares cleanly.
 write_num :: proc(b: ^strings.Builder, v: f32) {
 	if v == 0 {
 		strings.write_byte(b, '0')
@@ -372,8 +373,8 @@ write_num :: proc(b: ^strings.Builder, v: f32) {
 	neg := v < 0
 	av := neg ? -v : v
 	whole := int(av)
-	frac := int((av - f32(whole)) * 10 + 0.5)
-	if frac == 10 {
+	frac := int((av - f32(whole)) * 100 + 0.5)
+	if frac == 100 {
 		whole += 1
 		frac = 0
 	}
@@ -381,8 +382,13 @@ write_num :: proc(b: ^strings.Builder, v: f32) {
 		strings.write_byte(b, '-')
 	}
 	fmt.sbprintf(b, "%d", whole)
-	if frac != 0 {
-		fmt.sbprintf(b, ".%d", frac)
+	if frac == 0 {
+		return
+	}
+	if frac % 10 == 0 {
+		fmt.sbprintf(b, ".%d", frac / 10)
+	} else {
+		fmt.sbprintf(b, ".%02d", frac)
 	}
 }
 
