@@ -60,3 +60,12 @@ piece-by-piece correspondence.
   the Go apps (`website/`, `packages/`, `scripts/`, root `package.json`,
   `bun.lock`, `tsconfig.json`, `.bun-version`, `mise.toml`, `.claude/`).
   The webtest keeps its own minimal TypeScript under `odin/webtest/`.
+- 2026-12-29 cleanup: quarantined the Go tree to `reference/go/` (pure
+  `git mv`: root `*.go`, `go.mod/go.sum`, `ui/ internal/ cmd/ style/
+  apptest/ audio/ i18n/ locales/ docs/ docs-zh/ examples/ ffi/ native/
+  netproxy/ plugins/ protocol/ transfer/ testdata/`), deleted Go-only CI
+  (`.github/workflows/{ci,bench,comparison,release,website,contributors}.yml`,
+  `.github/actions/`, old PR template), rewrote root `README.md` and
+  `AGENTS.md` as Odin-first, added `reference/README.md`, trimmed
+  `.gitignore`. Root now holds only `odin/`, `reference/`, `.github/`
+  (odin.yml), `LICENSE`, `README.md`, `AGENTS.md`.

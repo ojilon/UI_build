@@ -4,13 +4,15 @@ Branch: `arena/66cc9e9b-ui-build` · Odin target: `dev-2026-12a` (latest
 release at port start, 2026-12-24) · Languages (final): Odin + TypeScript
 + Zig + C + Java. No Rust in the new tree.
 
-## Phase 2 — Go cleanup (in progress)
+## Phase 2 — Go cleanup (done)
 
-The Go tree is being phased out: inventory in [CLEANUP.md](CLEANUP.md).
-Rust/Bun leftovers and Go-only CI are deleted; the Go implementation is
-quarantined under `reference/go/` (frozen, not built by CI). Root
-README/AGENTS.md now describe the Odin-primary repo. Odin CI stayed
-green through every step.
+Inventory in [CLEANUP.md](CLEANUP.md). Rust, Bun/TS Go-app scaffolding,
+benchmarks and Go-only CI are **deleted**; the Go implementation is
+quarantined under `reference/go/` (pure `git mv`, frozen, not built by
+CI, history preserved). Root contains only `odin/`, `reference/`,
+`.github/` (the Odin workflow), `LICENSE`, `README.md`, `AGENTS.md`.
+Root README/AGENTS.md describe the Odin-primary repo. Odin CI stayed
+green through every step — no Go toolchain is needed for any active path.
 
 ## Milestone 1 — PC library skeleton (this branch)
 
