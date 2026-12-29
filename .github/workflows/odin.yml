@@ -41,6 +41,7 @@ jobs:
         run: |
           odin check odin/uib 2>&1 | tee check.log; rc=${PIPESTATUS[0]}
           { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
           exit $rc
 
       - name: Test core library
@@ -48,6 +49,7 @@ jobs:
         run: |
           odin test odin/uib 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
           { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then head -50 test.log | sed 's/^/::error::odin-test: /'; fi
           exit $rc
 
       - name: Build native examples (Win32 backend)
@@ -97,6 +99,7 @@ jobs:
           odin version
           odin check odin/uib 2>&1 | tee check.log; rc=${PIPESTATUS[0]}
           { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
           exit $rc
 
       - name: Test core library
@@ -104,6 +107,7 @@ jobs:
         run: |
           odin test odin/uib 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
           { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then head -50 test.log | sed 's/^/::error::odin-test: /'; fi
           exit $rc
 
       - name: Check headless packages/examples
