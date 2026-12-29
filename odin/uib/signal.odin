@@ -33,9 +33,12 @@ signal_set :: proc($T: typeid, s: ^Signal(T), value: T) {
 	s.value = value
 }
 
-// update applies fn to the current value: `signal_update(n, inc)` where
-// `inc :: proc(v: int) -> int`. When you need captured state (the usual
-// Odin pattern), keep state in a struct and write a small named proc.
+// update applies fn to the current value: `signal_update(int, n, inc)` where
+// `inc :: proc(v: int) -> int` is a *named* proc (not an inline literal).
+// The explicit `int` type argument is needed because Odin cannot infer $T
+// through Signal($T) when a proc-typed parameter also depends on $T.
+// When you need captured state (the usual Odin pattern), keep state in a
+// struct and write a small named handler proc instead.
 signal_update :: proc($T: typeid, s: ^Signal(T), fn: proc(value: T) -> T) -> T {
 	s.value = fn(s.value)
 	return s.value

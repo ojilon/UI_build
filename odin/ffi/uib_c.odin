@@ -33,20 +33,20 @@ State :: struct {
 }
 
 inc :: proc(data: rawptr) {
-	uib.signal_update((^State)(data).count, inc_int)
+	uib.signal_update(int, (^State)(data).count, inc_int)
 }
 
 dec :: proc(data: rawptr) {
-	uib.signal_update((^State)(data).count, dec_int)
+	uib.signal_update(int, (^State)(data).count, dec_int)
 }
 
 reset :: proc(data: rawptr) {
-	uib.signal_set((^State)(data).count, 0)
+	uib.signal_set(int, (^State)(data).count, 0)
 }
 
 view :: proc(app: ^uib.App) {
 	s := (^State)(app.user_data)
-	n := uib.signal_get(s.count)
+	n := uib.signal_get(int, s.count)
 
 	root := uib.column()
 	uib.set_align(root, .Center)
@@ -101,7 +101,7 @@ ensure_app :: proc() -> (^uib.App, ^State) {
 }
 
 layout_for_count :: proc(app: ^uib.App, state: ^State, count: int) {
-	uib.signal_set(state.count, count)
+	uib.signal_set(int, state.count, count)
 	uib.rebuild(app)
 	uib.layout_app(app, uib.Size{w = 360, h = 260})
 	uib.build_commands(app)

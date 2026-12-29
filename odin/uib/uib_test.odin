@@ -20,23 +20,23 @@ Counter_State :: struct {
 
 counter_inc :: proc(data: rawptr) {
 	s := (^Counter_State)(data)
-	signal_update(s.count, inc_int)
+	signal_update(int, s.count, inc_int)
 }
 
 counter_dec :: proc(data: rawptr) {
 	s := (^Counter_State)(data)
-	signal_update(s.count, dec_int)
+	signal_update(int, s.count, dec_int)
 }
 
 counter_reset :: proc(data: rawptr) {
 	s := (^Counter_State)(data)
-	signal_set(s.count, 0)
+	signal_set(int, s.count, 0)
 }
 
 // counter_view ports examples/counter-native from the Go tree.
 counter_view :: proc(app: ^App) {
 	s := (^Counter_State)(app.user_data)
-	n := signal_get(s.count)
+	n := signal_get(int, s.count)
 
 	root := column()
 	set_align(root, .Center)
@@ -148,12 +148,12 @@ expect_near :: proc(t: ^testing.T, got, want: f32, what: string) {
 test_signal_get_set_update :: proc(t: ^testing.T) {
 	n := signal_new(int, 0)
 	defer free(n)
-	testing.expect(t, signal_get(n) == 0)
-	signal_update(n, inc_int)
-	signal_update(n, inc_int)
-	testing.expect(t, signal_get(n) == 2)
-	signal_set(n, 7)
-	testing.expect(t, signal_get(n) == 7)
+	testing.expect(t, signal_get(int, n) == 0)
+	signal_update(int, n, inc_int)
+	signal_update(int, n, inc_int)
+	testing.expect(t, signal_get(int, n) == 2)
+	signal_set(int, n, 7)
+	testing.expect(t, signal_get(int, n) == 7)
 }
 
 @(test)
@@ -188,7 +188,7 @@ test_counter_clicks_and_keys :: proc(t: ^testing.T) {
 	reset := find_button_by_text(app.root, "Reset")
 	testing.expect(t, reset.disabled)
 	testing.expect(t, !press(app, center_of(reset.frame)))
-	testing.expect(t, signal_get(state.count) == 0)
+	testing.expect(t, signal_get(int, state.count) == 0)
 
 	// Increment, Increment, Decrement -> 1 (same script as the Go example).
 	labels := [?]string{"+", "+", "−"}
@@ -196,20 +196,20 @@ test_counter_clicks_and_keys :: proc(t: ^testing.T) {
 		btn := find_button_by_text(app.root, label)
 		testing.expect(t, press(app, center_of(btn.frame)), fmt.tprintf("click %s", label))
 	}
-	testing.expect(t, signal_get(state.count) == 1)
+	testing.expect(t, signal_get(int, state.count) == 1)
 	testing.expect(t, count_text_shown(app) == "1")
 
 	// Arrow keys via shortcuts, then Reset.
 	key_turn(app, .Up)
 	key_turn(app, .Up)
 	key_turn(app, .Down)
-	testing.expect(t, signal_get(state.count) == 2)
+	testing.expect(t, signal_get(int, state.count) == 2)
 	testing.expect(t, count_text_shown(app) == "2")
 
 	reset = find_button_by_text(app.root, "Reset")
 	testing.expect(t, !reset.disabled)
 	press(app, center_of(reset.frame))
-	testing.expect(t, signal_get(state.count) == 0)
+	testing.expect(t, signal_get(int, state.count) == 0)
 	testing.expect(t, count_text_shown(app) == "0")
 }
 
