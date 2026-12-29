@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>uibuild — Odin UI library, web test harness</title>
+  <style>
+    :root { color-scheme: light dark; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; padding: 24px; max-width: 1100px; margin-inline: auto; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p.sub { margin: 0 0 16px; opacity: 0.75; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+    button.tab { padding: 6px 14px; border-radius: 6px; border: 1px solid #999; background: transparent; cursor: pointer; font: inherit; }
+    button.tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .layout { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+    canvas { border: 1px solid #bbb; border-radius: 4px; outline: none; background: #f3f3f3; }
+    canvas:focus { border-color: #2563eb; }
+    #tree { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre; background: rgba(127,127,127,0.12); padding: 12px; border-radius: 8px; max-height: 420px; overflow: auto; }
+    #status { margin-top: 10px; opacity: 0.85; }
+    code { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <h1>uibuild — web test harness</h1>
+  <p class="sub">
+    Replays the Odin core's render commands (<code>scene.json</code>, same format as
+    <code>uib.write_scene_json</code>) on a canvas. The Windows backend paints the identical
+    command list with GDI. Built-in scenes mirror the Odin examples and tests in
+    <code>odin/uib</code> + <code>odin/examples/counter</code>.
+  </p>
+  <div class="tabs">
+    <button id="tab-counter" class="tab active" type="button">Counter (native UI port)</button>
+    <button id="tab-form" class="tab" type="button">Form (checkbox / slider / text input)</button>
+    <label><input id="inspect" type="checkbox" /> Inspect frames</label>
+  </div>
+  <div class="layout">
+    <div>
+      <canvas id="view" tabindex="0" aria-label="UI preview canvas"></canvas>
+      <p id="status"></p>
+    </div>
+    <pre id="tree" aria-label="Render commands"></pre>
+  </div>
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

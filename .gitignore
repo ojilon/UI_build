@@ -1,18 +1,19 @@
-node_modules
-dist/
-.mygo/
-examples/*/dist/
-examples/*/build/
-/mygo
-/cmd/mygo/mygo
-# Test binaries of go test -c.
-/*.test
-packages/cli/npm/*/bin/
-.DS_Store
-mygo.ts
-benchmarks/*/target/
-benchmarks/dashboard/*/target
+# Odin-primary repo. The Go tree under reference/go/ is frozen history;
+# its own build artefacts are meaningless now and not ignored here.
 
-# What Zig 0.16 fetches into the packages of native libraries.
-zig-pkg/
+.DS_Store
+
+# Odin build outputs (scripts/build-windows.ps1, local runs)
+*.exe
+libuibuild.*
+counter.*
+hello_window.*
+
+# Web harness (also covered by odin/webtest/.gitignore)
+node_modules/
+dist/
+
+# Zig native module builds
+zig-out/
 .zig-cache/
+zig-pkg/

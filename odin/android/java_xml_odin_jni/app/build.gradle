@@ -1,0 +1,39 @@
+// App module — mirrors Scaffold Studio's app.build.gradle.in with concrete
+// values. The Odin shared library (libuibuild.so) is built separately with
+// the Odin Android target and dropped into src/main/lib/<abi>/ (jniLibs),
+// exactly like Scaffold's java_xml_odin_jni projects. See ../README.md.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.uibuild.example'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.uibuild.example'
+        // Odin JNI/NativeActivity runtimes need API 29+ (Scaffold Studio rule);
+        // plain java_xml would be minSdk 26.
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['src/main/res']
+            jniLibs.srcDirs = ['src/main/lib']
+        }
+    }
+}
+
+dependencies {
+    // Platform widgets only by default (no AndroidX deps needed for the skeleton).
+}

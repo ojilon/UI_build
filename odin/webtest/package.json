@@ -1,0 +1,17 @@
+{
+  "name": "uibuild-webtest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web test harness for the Odin uibuild library: replays render-command scenes on Canvas and mirrors the Odin examples interactively.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/scene.test.js",
+    "start": "npm run build && node --experimental-strip-types server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

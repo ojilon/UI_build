@@ -1,0 +1,22 @@
+// uibuild counter — Android skeleton in the Android Scaffold Studio shape
+// (runtime: java_xml_odin_jni). Generated-convention files are hand-written
+// here at skeleton scale; in a real project `asstudio generate` produces
+// this layout from a model JSON. See README.md in this directory.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'uibuild-counter'
+include ':app'

@@ -1,28 +1,11 @@
-<!--
-For agents: read AGENTS.md and docs/architecture.md first, fill in every
-section, and keep each one short. Never remove the AI disclosure: name your
-tool and your exact model.
--->
+## What changes
 
-## Summary
+<!-- Odin-first: cite odin/STATUS.md / PORTING.md when porting from reference/go/. -->
 
-<!-- What changes and why, in a few sentences. Link the issue: Fixes #123. -->
+## Checklist
 
-## Testing
-
-<!-- The commands you ran (see AGENTS.md) and the platforms you tried it on. -->
-
-Tested on:
-- [ ] macOS
-- [ ] Windows
-- [ ] Linux
-- [ ] Web
-- [ ] Other: (specify here)
-
-## AI disclosure
-
-<!-- Required. Write "None" when no AI was used. -->
-
-- Tool and model: <!-- exact name and version, such as Claude Code with Claude Opus 5.5 (claude-opus-5-5) -->
-- Used for: <!-- such as the code, the tests, the review, this description -->
-- [ ] A human read every line of this change and can explain it.
+- [ ] `odin test odin/uib` passes (and `odin check odin/uib -no-entry-point`)
+- [ ] If widgets/layout/rendering changed: `odin/webtest` parity kept (`npm test`), and `scene.json` regenerated via `odin run odin/examples/scene_dump` if the counter scene changed
+- [ ] Windows examples still build: `odin build odin/examples/counter`
+- [ ] Docs updated (`odin/STATUS.md`, `PORTING.md`/`CLEANUP.md` when relevant)
+- [ ] No Go/Rust/Bun added; `reference/go/` untouched (port to Odin instead)
