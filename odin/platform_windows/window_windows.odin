@@ -266,10 +266,10 @@ paint_window :: proc(state: ^Window_State) {
 		draw_commands(hdc, app)
 		return
 	}
-	old_bitmap := win.SelectObject(mem_dc, win.HGDIOBJ(bitmap))
+	old_bitmap := win.SelectObject(mem_dc, transmute(win.HGDIOBJ)(bitmap))
 	defer {
 		win.SelectObject(mem_dc, old_bitmap)
-		win.DeleteObject(win.HGDIOBJ(bitmap))
+		win.DeleteObject(transmute(win.HGDIOBJ)(bitmap))
 	}
 
 	draw_commands(mem_dc, app)
@@ -302,7 +302,7 @@ fill_rect :: proc(hdc: win.HDC, frame: uib.Rect, color: uib.Color) {
 	if brush == nil {
 		return
 	}
-	defer win.DeleteObject(win.HGDIOBJ(brush))
+	defer win.DeleteObject(transmute(win.HGDIOBJ)(brush))
 	rc := win.RECT {
 		left = win.LONG(frame.x),
 		top = win.LONG(frame.y),
@@ -324,17 +324,17 @@ fill_rounded_rect :: proc(hdc: win.HDC, frame: uib.Rect, color: uib.Color, radiu
 	pen := win.CreatePen(win.PS_SOLID, 1, colorref(color))
 	if brush == nil || pen == nil {
 		if brush != nil {
-			win.DeleteObject(win.HGDIOBJ(brush))
+			win.DeleteObject(transmute(win.HGDIOBJ)(brush))
 		}
 		if pen != nil {
-			win.DeleteObject(win.HGDIOBJ(pen))
+			win.DeleteObject(transmute(win.HGDIOBJ)(pen))
 		}
 		return
 	}
-	defer win.DeleteObject(win.HGDIOBJ(brush))
-	defer win.DeleteObject(win.HGDIOBJ(pen))
-	old_brush := win.SelectObject(hdc, win.HGDIOBJ(brush))
-	old_pen := win.SelectObject(hdc, win.HGDIOBJ(pen))
+	defer win.DeleteObject(transmute(win.HGDIOBJ)(brush))
+	defer win.DeleteObject(transmute(win.HGDIOBJ)(pen))
+	old_brush := win.SelectObject(hdc, transmute(win.HGDIOBJ)(brush))
+	old_pen := win.SelectObject(hdc, transmute(win.HGDIOBJ)(pen))
 	defer {
 		win.SelectObject(hdc, old_pen)
 		win.SelectObject(hdc, old_brush)
@@ -385,11 +385,11 @@ draw_text :: proc(hdc: win.HDC, cmd: uib.Render_Command) {
 	if font == nil {
 		return
 	}
-	defer win.DeleteObject(win.HGDIOBJ(font))
-	old_font := win.SelectObject(hdc, win.HGDIOBJ(font))
+	defer win.DeleteObject(transmute(win.HGDIOBJ)(font))
+	old_font := win.SelectObject(hdc, transmute(win.HGDIOBJ)(font))
 	defer win.SelectObject(hdc, old_font)
 
-	win.SetBkMode(hdc, win.TRANSPARENT)
+	win.SetBkMode(hdc, win.BKMODE.TRANSPARENT)
 	win.SetTextColor(hdc, colorref(cmd.color))
 
 	rc := win.RECT {

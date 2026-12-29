@@ -217,7 +217,7 @@ rune_byte_index :: proc(s: string, rune_index: int) -> int {
 	}
 	count := 0
 	for i in 0 ..< len(s) {
-		if s[i] & 0xC0 != 0x80 {
+		if (s[i] & 0xC0) != 0x80 {
 			if count == rune_index {
 				return i
 			}

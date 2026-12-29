@@ -256,7 +256,7 @@ take_runes :: proc(s: string, n: int) -> string {
 	}
 	count := 0
 	for i in 0 ..< len(s) {
-		if s[i] & 0xC0 != 0x80 { // not a UTF-8 continuation byte
+		if (s[i] & 0xC0) != 0x80 { // not a UTF-8 continuation byte
 			if count == n {
 				return s[:i]
 			}

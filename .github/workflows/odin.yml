@@ -36,10 +36,19 @@ jobs:
           echo "$odinDir" >> $env:GITHUB_PATH
           & "$odinDir\odin.exe" version
 
-      - name: Check + test core library
+      - name: Check core library
+        shell: bash
         run: |
-          odin check odin/uib
-          odin test odin/uib
+          odin check odin/uib 2>&1 | tee check.log; rc=${PIPESTATUS[0]}
+          { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Test core library
+        shell: bash
+        run: |
+          odin test odin/uib 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
+          { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
 
       - name: Build native examples (Win32 backend)
         run: |
@@ -80,17 +89,36 @@ jobs:
         run: |
           curl -sL -o odin.tar.gz "https://github.com/odin-lang/Odin/releases/download/$ODIN_VERSION/odin-linux-amd64-$ODIN_VERSION-christmas.tar.gz"
           tar xzf odin.tar.gz
-          echo "$PWD/odin-linux-amd64-$ODIN_VERSION-christmas" >> "$GITHUB_PATH"
+          find . -name odin -type f -exec dirname {} \; >> "$GITHUB_PATH"
 
-      - name: Check + test core library and headless examples
+      - name: Check core library
+        shell: bash
         run: |
           odin version
-          odin check odin/uib
-          odin test odin/uib
-          odin check odin/platform_windows
-          odin check odin/examples/counter
-          odin check odin/examples/scene_dump
-          odin check odin/ffi
+          odin check odin/uib 2>&1 | tee check.log; rc=${PIPESTATUS[0]}
+          { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Test core library
+        shell: bash
+        run: |
+          odin test odin/uib 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
+          { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Check headless packages/examples
+        shell: bash
+        run: |
+          odin check odin/platform_windows 2>&1 | tee check2.log; rc=${PIPESTATUS[0]}
+          { echo '### odin check platform_windows+examples+ffi'; echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then exit $rc; fi
+          odin check odin/examples/counter 2>&1 | tee -a check2.log; rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then exit $rc; fi
+          odin check odin/examples/scene_dump 2>&1 | tee -a check2.log; rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then exit $rc; fi
+          odin check odin/ffi 2>&1 | tee -a check2.log; rc=${PIPESTATUS[0]}
+          { echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
 
       - name: Regenerate scene.json and compare
         run: |
