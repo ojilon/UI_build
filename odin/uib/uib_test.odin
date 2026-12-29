@@ -186,7 +186,8 @@ test_counter_clicks_and_keys :: proc(t: ^testing.T) {
 	testing.expect(t, signal_get(state.count) == 0)
 
 	// Increment, Increment, Decrement -> 1 (same script as the Go example).
-	for label in [?]string{"+", "+", "−"} {
+	labels := [?]string{"+", "+", "−"}
+	for label in labels {
 		btn := find_button_by_text(app.root, label)
 		testing.expect(t, press(app, center_of(btn.frame)), fmt.tprintf("click %s", label))
 	}
