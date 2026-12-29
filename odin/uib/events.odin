@@ -18,7 +18,7 @@ Interactive :: proc(w: ^Widget) -> bool {
 	switch w.kind {
 	case .Button, .Checkbox, .Slider, .Text_Input:
 		return true
-	case:
+	case .Box, .Column, .Row, .Text, .Spacer, .Divider:
 		return false
 	}
 }
@@ -89,7 +89,7 @@ dispatch_pointer_press :: proc(app: ^App, p: Point) -> bool {
 			hit.on_click(hit.on_click_data)
 		}
 		return true
-	case:
+	case .Box, .Column, .Row, .Text, .Spacer, .Divider:
 		return false
 	}
 }
