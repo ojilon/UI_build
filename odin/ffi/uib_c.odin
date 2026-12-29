@@ -115,7 +115,7 @@ uibuild_counter_scene_json :: proc "c" (count: i32, buf: [^]u8, buf_cap: i32) ->
 
 	json := uib.write_scene_json(app)
 	defer delete(json)
-	if buf == nil || buf_cap <= int(i32(len(json))) {
+	if buf == nil || buf_cap <= i32(len(json)) {
 		return -1
 	}
 	for i in 0 ..< len(json) {
