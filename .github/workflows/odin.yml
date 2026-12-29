@@ -39,7 +39,8 @@ jobs:
       - name: Check core library
         shell: bash
         run: |
-          odin check odin/uib 2>&1 | tee check.log; rc=${PIPESTATUS[0]}
+          rc=0; odin check odin/uib > check.log 2>&1 || rc=$?
+          cat check.log
           { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
           exit $rc
@@ -47,7 +48,8 @@ jobs:
       - name: Test core library
         shell: bash
         run: |
-          odin test odin/uib 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
+          rc=0; odin test odin/uib > test.log 2>&1 || rc=$?
+          cat test.log
           { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 test.log | sed 's/^/::error::odin-test: /'; fi
           exit $rc
@@ -97,7 +99,8 @@ jobs:
         shell: bash
         run: |
           odin version
-          odin check odin/uib 2>&1 | tee check.log; rc=${PIPESTATUS[0]}
+          rc=0; odin check odin/uib > check.log 2>&1 || rc=$?
+          cat check.log
           { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
           exit $rc
@@ -105,7 +108,8 @@ jobs:
       - name: Test core library
         shell: bash
         run: |
-          odin test odin/uib 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
+          rc=0; odin test odin/uib > test.log 2>&1 || rc=$?
+          cat test.log
           { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 test.log | sed 's/^/::error::odin-test: /'; fi
           exit $rc
@@ -113,15 +117,14 @@ jobs:
       - name: Check headless packages/examples
         shell: bash
         run: |
-          odin check odin/platform_windows 2>&1 | tee check2.log; rc=${PIPESTATUS[0]}
+          : > check2.log; rc=0
+          for pkg in odin/platform_windows odin/examples/counter odin/examples/scene_dump odin/ffi; do
+            echo "== odin check $pkg" >> check2.log
+            odin check "$pkg" >> check2.log 2>&1 || rc=$?
+          done
+          cat check2.log
           { echo '### odin check platform_windows+examples+ffi'; echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          if [ $rc -ne 0 ]; then exit $rc; fi
-          odin check odin/examples/counter 2>&1 | tee -a check2.log; rc=${PIPESTATUS[0]}
-          if [ $rc -ne 0 ]; then exit $rc; fi
-          odin check odin/examples/scene_dump 2>&1 | tee -a check2.log; rc=${PIPESTATUS[0]}
-          if [ $rc -ne 0 ]; then exit $rc; fi
-          odin check odin/ffi 2>&1 | tee -a check2.log; rc=${PIPESTATUS[0]}
-          { echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then head -50 check2.log | sed 's/^/::error::odin-check-pkgs: /'; fi
           exit $rc
 
       - name: Regenerate scene.json and compare
