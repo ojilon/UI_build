@@ -51,3 +51,12 @@ piece-by-piece correspondence.
    than reviving the Go file.
 4. Deletions (Rust/Bun/benchmarks/Go CI) are permanent in the tree but
    remain recoverable from git history (`git show <before-move>:path`).
+
+## Execution log
+
+- 2026-12-29 cleanup: inventory (this file).
+- 2026-12-29 cleanup: deleted Rust (`benchmarks/`, `examples/rust-native/`,
+  `native/internal/roundtrip/rust/`, all `*.rs`) and Bun/TS scaffolding for
+  the Go apps (`website/`, `packages/`, `scripts/`, root `package.json`,
+  `bun.lock`, `tsconfig.json`, `.bun-version`, `mise.toml`, `.claude/`).
+  The webtest keeps its own minimal TypeScript under `odin/webtest/`.
