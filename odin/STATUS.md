@@ -31,19 +31,23 @@ release at port start, 2026-12-24) · Languages (final): Odin + TypeScript
 - This sandbox is Linux without working egress to GitHub release assets,
   so the Odin compiler itself could not be installed/built here (release
   download blocked; building Odin needs LLVM ≥ 17 + clang, unavailable).
-  Odin code was written against the cloned Odin `dev-2026-12a` sources
-  (`core:sys/windows`, `core:mem`, `core:strings` signatures verified
-  in-tree) and is compiled for the first time by CI on `windows-latest`
-  and by `odin test` on the user's machine. First CI run may surface
-  small compile fixes — that's expected and cheap to iterate.
-- Windows GUI behaviour (paint, input feel) likewise awaits a real
-  Windows run: `odin run odin/examples/counter` locally, or CI artefacts.
+  Instead, CI on `windows-latest` + `ubuntu-latest` is the compiler of
+  record: as of the latest run **all four jobs are green** — `odin check`
+  and `odin test odin/uib` pass on both OSes, the counter/hello examples
+  and the FFI shared library build natively on Windows, and Odin-regenerated
+  `scene.json` matches the committed copy. Several compile fixes were
+  found and fixed through that loop (generic `typeid` forms, exhaustive
+  switches, explicit signal type arguments, library checks needing
+  `-no-entry-point`).
+- Still awaiting a human: running `counter.exe` on a real Windows desktop
+  to eyeball the GUI (paint/input feel/DPI). The binary builds in CI; the
+  last mile is a double-click.
 - Android: sources complete, no APK built yet (no SDK/NDK in sandbox).
 
 ## Next steps (priority order)
 
-1. **Get CI green** on the first `windows-latest` run; fix any Odin
-   compile errors surfaced there. Run the counter on a real Windows box.
+1. ~~Get CI green~~ — done (all jobs pass). Next: run the counter on a
+   real Windows box and eyeball it; then iterate on feel (fonts/DPI).
 2. **GPU painter** behind the command list (Direct2D, then D3D11) —
    replaces GDI without touching app code.
 3. **DPI awareness** + real font metrics (`GetTextExtentPoint32W` behind
@@ -61,10 +65,21 @@ release at port start, 2026-12-24) · Languages (final): Odin + TypeScript
    delete `examples/rust-native` from the legacy tree when the Zig
    template has a real module to its name.
 
-## Verification log (this sandbox, 2026-12-29)
+## Verification log
+
+Sandbox (2026-12-29):
 
 - `cd odin/webtest && npm test` — 4/4 parity tests pass; `tsc --strict` clean.
 - `zig build test` (ziglang 0.17.1 via PyPI) — pass; C harness links and runs.
 - Android XML — all files parse as well-formed XML.
 - Web harness served locally (port 5173) and smoke-tested with curl.
-- Odin: not compiled in sandbox (see caveat) — CI is the compiler of record.
+
+GitHub Actions (`odin-port` workflow, latest run):
+
+- `windows (check/test/build)` — **success**: Odin `dev-2026-12a`,
+  `odin check -no-entry-point odin/uib`, `odin test odin/uib` (all unit
+  tests pass), builds of `counter.exe`, `hello_window.exe` and the FFI
+  shared library, scene.json regeneration matches.
+- `linux (check/test/scene)` — **success**: same checks + tests + scene.
+- `webtest (typescript)` — **success**.
+- `native_zig` — **success**.
