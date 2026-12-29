@@ -83,9 +83,9 @@ export function counterScene(count: number): { scene: Scene; buttons: HitRect[] 
 
   const rowY = 136.6;
   const defs: Array<{ label: string; x: number; w: number; primary: boolean; disabled: boolean; id: number }> = [
-    { label: "−", x: 92.75, w: 44, primary: false, disabled: false, id: 3 },
-    { label: "Reset", x: 144.75, w: 70.5, primary: false, disabled: count === 0, id: 4 },
-    { label: "+", x: 223.25, w: 44, primary: true, disabled: false, id: 5 },
+    { label: "−", x: 92.75, w: 44, primary: false, disabled: false, id: 4 }, // ids: root=1 text=2 row=3 dec=4 reset=5 inc=6 caption=7 (assign_ids preorder)
+    { label: "Reset", x: 144.75, w: 70.5, primary: false, disabled: count === 0, id: 5 },
+    { label: "+", x: 223.25, w: 44, primary: true, disabled: false, id: 6 },
   ];
   for (const d of defs) {
     buttons.push({ id: d.id, label: d.label, x: d.x, y: rowY, w: d.w, h: 44 });

@@ -95,8 +95,10 @@ jobs:
               ca, cb = a.get('commands', []), b.get('commands', [])
               for i,(x,y) in enumerate(zip(ca,cb)):
                   if not close(x,y):
-                      print(f'::error::scene cmd[{i}] committed={x}'); print(f'::error::scene cmd[{i}] generated={y}'); break
-              print(f"::error::scene window committed={a.get('window')} generated={b.get('window')}")
+                      print('cmd', i, 'committed=', x)
+                      print('cmd', i, 'generated=', y)
+                      break
+              print('window committed=', a.get('window'), 'generated=', b.get('window'))
               sys.exit(1)
           print('scene.json matches Odin output')
           "
@@ -165,8 +167,10 @@ jobs:
               ca, cb = a.get('commands', []), b.get('commands', [])
               for i,(x,y) in enumerate(zip(ca,cb)):
                   if not close(x,y):
-                      print(f'::error::scene cmd[{i}] committed={x}'); print(f'::error::scene cmd[{i}] generated={y}'); break
-              print(f"::error::scene window committed={a.get('window')} generated={b.get('window')}")
+                      print('cmd', i, 'committed=', x)
+                      print('cmd', i, 'generated=', y)
+                      break
+              print('window committed=', a.get('window'), 'generated=', b.get('window'))
               sys.exit(1)
           print('scene.json matches Odin output')
           "
