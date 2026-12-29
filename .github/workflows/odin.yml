@@ -1,0 +1,153 @@
+name: odin-port
+
+# CI for the Odin port in odin/. The Go tree has its own workflows; this one
+# only triggers when the Odin tree (or this file) changes.
+on:
+  push:
+    branches: [main, "arena/**", "odin/**"]
+    paths:
+      - "odin/**"
+      - ".github/workflows/odin.yml"
+  pull_request:
+    paths:
+      - "odin/**"
+      - ".github/workflows/odin.yml"
+
+permissions:
+  contents: read
+
+env:
+  ODIN_VERSION: dev-2026-12a
+
+jobs:
+  windows:
+    name: windows (check/test/build)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Odin ${{ env.ODIN_VERSION }}
+        shell: pwsh
+        run: |
+          $zip = "odin-windows-amd64-$($env:ODIN_VERSION)-christmas.zip"
+          Invoke-WebRequest "https://github.com/odin-lang/Odin/releases/download/$($env:ODIN_VERSION)/$zip" -OutFile odin.zip
+          Expand-Archive odin.zip -DestinationPath odin-toolchain
+          $odinDir = (Get-ChildItem odin-toolchain -Directory | Select-Object -First 1).FullName
+          echo "$odinDir" >> $env:GITHUB_PATH
+          & "$odinDir\odin.exe" version
+
+      - name: Check + test core library
+        run: |
+          odin check odin/uib
+          odin test odin/uib
+
+      - name: Build native examples (Win32 backend)
+        run: |
+          odin build odin/examples/counter -out:counter.exe
+          odin build odin/examples/hello_window -out:hello_window.exe
+
+      - name: Build C ABI shared library
+        run: odin build odin/ffi -build-mode:shared -out:libuibuild
+
+      - name: Regenerate scene.json and compare with the committed copy
+        shell: pwsh
+        run: |
+          odin run odin/examples/scene_dump > scene-generated.json
+          python -c "
+          import json, sys
+          a = json.load(open('odin/webtest/scene.json'))
+          b = json.load(open('scene-generated.json'))
+          def close(x, y):
+              if isinstance(x, float) or isinstance(y, float):
+                  return abs(float(x) - float(y)) <= 0.11
+              if isinstance(x, dict):
+                  return x.keys() == y.keys() and all(close(x[k], y[k]) for k in x)
+              if isinstance(x, list):
+                  return len(x) == len(y) and all(close(p, q) for p, q in zip(x, y))
+              return x == y
+          if not close(a, b):
+              print('scene mismatch'); print('committed:', json.dumps(a)[:800]); print('generated:', json.dumps(b)[:800]); sys.exit(1)
+          print('scene.json matches Odin output')
+          "
+
+  linux:
+    name: linux (check/test/scene)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Odin ${{ env.ODIN_VERSION }}
+        run: |
+          curl -sL -o odin.tar.gz "https://github.com/odin-lang/Odin/releases/download/$ODIN_VERSION/odin-linux-amd64-$ODIN_VERSION-christmas.tar.gz"
+          tar xzf odin.tar.gz
+          echo "$PWD/odin-linux-amd64-$ODIN_VERSION-christmas" >> "$GITHUB_PATH"
+
+      - name: Check + test core library and headless examples
+        run: |
+          odin version
+          odin check odin/uib
+          odin test odin/uib
+          odin check odin/platform_windows
+          odin check odin/examples/counter
+          odin check odin/examples/scene_dump
+          odin check odin/ffi
+
+      - name: Regenerate scene.json and compare
+        run: |
+          odin run odin/examples/scene_dump > scene-generated.json
+          python3 -c "
+          import json, sys
+          a = json.load(open('odin/webtest/scene.json'))
+          b = json.load(open('scene-generated.json'))
+          def close(x, y):
+              if isinstance(x, float) or isinstance(y, float):
+                  return abs(float(x) - float(y)) <= 0.11
+              if isinstance(x, dict):
+                  return x.keys() == y.keys() and all(close(x[k], y[k]) for k in x)
+              if isinstance(x, list):
+                  return len(x) == len(y) and all(close(p, q) for p, q in zip(x, y))
+              return x == y
+          if not close(a, b):
+              print('scene mismatch'); sys.exit(1)
+          print('scene.json matches Odin output')
+          "
+
+  webtest:
+    name: webtest (typescript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: odin/webtest/package-lock.json
+      - name: Install, build, parity tests
+        working-directory: odin/webtest
+        run: |
+          npm ci
+          npm test
+      - name: Android skeleton XML is well-formed
+        run: |
+          python3 -c "
+          import xml.etree.ElementTree as ET, glob, sys
+          files = glob.glob('odin/android/**/*.xml', recursive=True)
+          assert files, 'no android xml found'
+          for f in files: ET.parse(f)
+          print(f'{len(files)} XML files OK')
+          "
+
+  zig:
+    name: native_zig
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Zig (via PyPI ziglang wheel)
+        run: pip install --user ziglang
+      - name: Build + test Zig native module
+        working-directory: odin/native_zig
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          python3 -m ziglang build test
+          python3 -m ziglang build
+          ls zig-out/lib

@@ -109,6 +109,12 @@ func main() {
 }
 ```
 
+> **Odin port experiment:** [`odin/`](odin/README.md) contains a clean
+> Odin-first port of this framework — PC/native UI first, with a Windows
+> backend (`core:sys/windows`), a TypeScript web test harness, a Zig
+> native-module template, a C ABI, and an Android Scaffold Studio-shaped
+> skeleton. The Go tree below remains the reference implementation.
+
 ## Getting started
 
 With [Go](https://go.dev/dl/) 1.27.3+ and [Bun](https://bun.sh), create an app
