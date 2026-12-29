@@ -1,7 +1,9 @@
 name: odin-port
 
-# CI for the Odin port in odin/. The Go tree has its own workflows; this one
-# only triggers when the Odin tree (or this file) changes.
+# CI for the Odin port in odin/ — the only CI in this repo. These jobs never
+# install or use a Go toolchain, and never touch reference/go/ (the frozen
+# Go implementation): a green run proves the Go tree is not required for
+# the active path. Triggers only when the Odin tree (or this file) changes.
 on:
   push:
     branches: [main, "arena/**", "odin/**"]

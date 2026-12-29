@@ -93,3 +93,5 @@ GitHub Actions (`odin-port` workflow, latest run):
 - `linux (check/test/scene)` — **success**: same checks + tests + scene.
 - `webtest (typescript)` — **success**.
 - `native_zig` — **success**.
+- Re-verified **after the Go quarantine** (reference/go/ move): all four
+  jobs again green, with no Go toolchain involved anywhere.

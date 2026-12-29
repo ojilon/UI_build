@@ -69,3 +69,7 @@ piece-by-piece correspondence.
   `AGENTS.md` as Odin-first, added `reference/README.md`, trimmed
   `.gitignore`. Root now holds only `odin/`, `reference/`, `.github/`
   (odin.yml), `LICENSE`, `README.md`, `AGENTS.md`.
+- 2026-12-29 cleanup: final pass — `.gitattributes` path updated for the
+  quarantined tree, CI header records the Go-free guarantee, verified
+  zero `*.go` outside `reference/`, zero `*.rs` anywhere, no Bun files.
+  Go test files/cmd entrypoints remain only inside the frozen reference.
