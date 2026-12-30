@@ -1,15 +1,16 @@
-# native_zig — tiny Zig native modules
+# native/zig — tiny Zig native modules
 
-The one place Zig is allowed in the Odin port: small, isolated native
-helpers with a C ABI, replacing the Rust pieces of the Go tree
-(`examples/rust-native`, native plugin libraries). Everything else is
-Odin (+ TypeScript for the web harness/client, Java/XML for Android, C
-headers for FFI).
+Maps to the Go reference's `reference/go/native/` tree (which contains the
+Rust/Roundtrip native-module examples). This is the one place Zig is
+allowed in the Odin port: small, isolated native helpers with a C ABI,
+replacing the Rust pieces of the Go tree (`examples/rust-native`, native
+plugin libraries). Everything else is Odin (+ TypeScript for the web
+harness/client, Java/XML for Android, C headers for FFI).
 
 ## Build & test
 
 ```sh
-cd odin/native_zig
+cd odin/native/zig
 zig build        # -> zig-out/lib/libuibuild_zig.so (or .dll/.dylib)
 zig build test
 ```
@@ -17,7 +18,7 @@ zig build test
 ## Use from Odin
 
 ```odin
-foreign import zig_lib "native_zig/libuibuild_zig.lib" // path per your build
+foreign import zig_lib "native/zig/libuibuild_zig.lib" // path per your build
 
 @(default_calling_convention = "c")
 foreign zig_lib {

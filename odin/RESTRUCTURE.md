@@ -56,3 +56,11 @@ odin/                               # active Odin implementation (mirrors refere
 
 No Go code is moved, edited, or deleted. No Rust or Kotlin is added; Rust
 is already gone and Android stays Java-first.
+
+## Result / verification
+
+The moves above are complete on this branch. Verification results (Odin
+unit tests, Windows counter/hello builds + start check, scene JSON match,
+webtest parity, Zig module, Android XML) are recorded in
+[STATUS.md](STATUS.md). `reference/go/` is untouched; Odin CI
+(`.github/workflows/odin.yml`) runs the same jobs against the new paths.
