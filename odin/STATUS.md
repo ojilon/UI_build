@@ -1,9 +1,15 @@
 # STATUS — Odin port of UI_build
 
-Branch: `restructure/odin-go-parallel` (restructure only; previous
-milestone `arena/66cc9e9b-ui-build`) · Odin target: `dev-2026-12a` (latest
-release at port start, 2026-12-24) · Languages (final): Odin + TypeScript
-+ Zig + C + Java. No Rust in the new tree.
+Branch: `port/gpu-painter` (intro tutorial first, then the GPU painter
+port; previous `restructure/odin-go-parallel`, milestone
+`arena/66cc9e9b-ui-build`) · Odin target: `dev-2026-12a` (latest release at
+port start, 2026-12-24) · Languages (final): Odin + TypeScript + Zig + C
++ Java. No Rust in the new tree.
+
+This branch opens with [`TUTORIAL.md`](TUTORIAL.md): a short walkthrough of
+the initial AI port, the Odin code, and how to write a PC app. The port
+exercise that follows is the **GPU painter** (next step #2 below; #1 is a
+human visual check of the existing Windows binaries).
 
 ## Phase 3 — Go-parallel restructure (done)
 

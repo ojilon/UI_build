@@ -50,6 +50,7 @@ listed below. No Go code is moved or deleted — `reference/go/` is frozen.
 | — | `webtest/` | Odin-only TypeScript harness: replays/operates the same UI in a browser (Canvas), typed IPC client stub |
 | — | `scripts/` | Odin-only local build helper (`build-windows.ps1`) |
 
+Beginner intro + app tutorial: [TUTORIAL.md](TUTORIAL.md) ·
 Design notes: [ARCHITECTURE.md](ARCHITECTURE.md) ·
 Go↔Odin path + feature map: [PORTING.md](PORTING.md) ·
 Restructure note: [RESTRUCTURE.md](RESTRUCTURE.md) ·

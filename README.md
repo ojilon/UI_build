@@ -52,6 +52,7 @@ Docs: [`odin/README.md`](odin/README.md) ·
 [`odin/PORTING.md`](odin/PORTING.md) (Go→Odin map) ·
 [`odin/STATUS.md`](odin/STATUS.md) (progress) ·
 [`odin/RESTRUCTURE.md`](odin/RESTRUCTURE.md) (parallel layout) ·
+[`odin/TUTORIAL.md`](odin/TUTORIAL.md) (intro + first PC app) ·
 [`odin/CLEANUP.md`](odin/CLEANUP.md) (Go phase-out inventory).
 
 ## History
