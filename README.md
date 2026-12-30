@@ -9,23 +9,31 @@
 [`odin/`](odin/README.md): a clean Odin port of the MyGo framework that
 used to live here. The original Go implementation is preserved, frozen,
 under [`reference/go/`](reference/README.md) — kept for study and for
-porting the remaining pieces, but no longer built by CI. Start with the
-Odin docs; read the Go tree only when porting something it already does.
+porting the remaining pieces, but no longer built by CI.
 
-## The Odin port
+## The parallel layout
 
-- **`odin/uib/`** — platform-neutral core: signals, widgets, flex layout,
-  render commands, events. Same view logic on every backend.
-- **`odin/platform_windows/`** — Win32 window backend over
-  `core:sys/windows` with a GDI painter (no webview required; GPU next).
-- **`odin/examples/counter`** — the counter (signal, buttons, ↑/↓ keys),
-  plus `hello_window` and a headless `scene_dump`.
-- **`odin/webtest/`** — TypeScript harness replaying the same render
-  commands in a browser, so the UI can be tested on any OS.
-- **`odin/ffi/` + `odin/native_zig/`** — C ABI and a tiny Zig native
-  module (the isolated-Zig slot; Rust is gone).
-- **`odin/android/java_xml_odin_jni/`** — Android skeleton in Android
-  Scaffold Studio shape (Java + XML + Odin JNI + Gradle).
+`odin/` mirrors `reference/go/` folder-for-folder. To find the Odin code
+for a Go package, replace the `reference/go/` prefix with `odin/`; if the
+matching Odin folder does not exist yet, that piece has not been ported.
+See [`odin/RESTRUCTURE.md`](odin/RESTRUCTURE.md) for the move log and
+[`odin/PORTING.md`](odin/PORTING.md) for the feature-level port status.
+
+| Go reference | Odin implementation | What |
+|---|---|---|
+| `reference/go/ui/` | `odin/ui/` | Platform-neutral core: signals, widgets, flex layout, render commands, events |
+| `reference/go/internal/platform/`, `reference/go/internal/windows/` | `odin/internal/platform/` | Win32 window backend over `core:sys/windows` with a GDI painter |
+| `reference/go/examples/counter-native/` | `odin/examples/counter-native/` | The counter (signal, buttons, ↑/↓ keys) |
+| `reference/go/examples/hello/` | `odin/examples/hello/` | Native hello window (Go's `hello` is a web example; the Odin twin is the native-window variant) |
+| — | `odin/examples/scene-dump/` | Odin-only headless tool: prints the counter scene JSON (regenerates `odin/webtest/scene.json`) |
+| `reference/go/ffi/` | `odin/ffi/` | C ABI (`uib.h` + Odin exports) for C/Zig/Java hosts |
+| `reference/go/native/` | `odin/native/zig/` | Tiny isolated Zig native module (Rust is gone) |
+| `reference/go/internal/mobile/android/` | `odin/internal/mobile/android/` | Android skeleton in Android Scaffold Studio shape (`java_xml_odin_jni`: Java + XML + Odin JNI + Gradle) |
+| — | `odin/webtest/` | Odin-only TypeScript harness replaying the same render commands in a browser |
+
+Odin is primary; the finished languages are **Odin + TypeScript
+(webtest only) + Zig (small native modules) + C (FFI) + Java/XML/Gradle
+(Android)**. Go remains only as the frozen reference.
 
 ```powershell
 # Windows quick start (Odin dev-2026-12a on PATH)
@@ -35,7 +43,7 @@ odin\scripts\build-windows.ps1
 
 ```sh
 # Any OS: core tests, and the web harness
-odin test odin/uib
+odin test odin/ui
 cd odin/webtest && npm install && npm start   # http://localhost:5173
 ```
 
@@ -43,6 +51,7 @@ Docs: [`odin/README.md`](odin/README.md) ·
 [`odin/ARCHITECTURE.md`](odin/ARCHITECTURE.md) ·
 [`odin/PORTING.md`](odin/PORTING.md) (Go→Odin map) ·
 [`odin/STATUS.md`](odin/STATUS.md) (progress) ·
+[`odin/RESTRUCTURE.md`](odin/RESTRUCTURE.md) (parallel layout) ·
 [`odin/CLEANUP.md`](odin/CLEANUP.md) (Go phase-out inventory).
 
 ## History

@@ -3,7 +3,7 @@
 
 .DS_Store
 
-# Odin build outputs (scripts/build-windows.ps1, local runs)
+# Odin build outputs (odin/scripts/build-windows.ps1, local runs)
 *.exe
 libuibuild.*
 counter.*

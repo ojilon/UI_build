@@ -1,11 +1,11 @@
 // Scene types + demo scenes for the web test harness.
 //
-// The Scene shape mirrors `write_scene_json` in odin/uib/render.odin field
+// The Scene shape mirrors `write_scene_json` in odin/ui/render.odin field
 // for field — this file is the TypeScript twin of the Odin writer. The
 // counter/form scenes below are computed with the same constants the Odin
-// layout engine produces (see uib_test.odin expectations), so the harness
+// layout engine produces (see ui_test.odin expectations), so the harness
 // is a faithful replay of the native UI: when you regenerate scene.json
-// from Odin (`odin run ../../examples/scene_dump`), swapping it in must
+// from Odin (`odin run ../../examples/scene-dump`), swapping it in must
 // look identical to the built-in demo scene.
 
 export interface SceneCommand {
@@ -68,7 +68,7 @@ function cmd(partial: Partial<SceneCommand>): SceneCommand {
 
 // counterScene reproduces the Odin counter layout at 360x260:
 // big text 33.6x72.8 centred, button row 174.5 wide, caption below.
-// Numbers are the ones asserted in odin/uib/uib_test.odin.
+// Numbers are the ones asserted in odin/ui/ui_test.odin.
 export function counterScene(count: number): { scene: Scene; buttons: HitRect[] } {
   const W = 360, H = 260;
   const commands: SceneCommand[] = [
@@ -121,7 +121,7 @@ export interface FormState {
   focused: boolean;
 }
 
-// formScene reproduces the widgets from uib_test's form/name views at
+// formScene reproduces the widgets from ui_test's form/name views at
 // 320x190: checkbox, slider, text input with caret, and a live caption.
 export function formScene(s: FormState): Scene {
   const W = 320, H = 190;

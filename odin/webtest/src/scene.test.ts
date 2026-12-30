@@ -1,5 +1,5 @@
 // Parity checks between the harness scenes and the Odin layout tests
-// (odin/uib/uib_test.odin). If you change one side's numbers, change both.
+// (odin/ui/ui_test.odin). If you change one side's numbers, change both.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { counterScene, formScene, hitRect } from "./scene.js";

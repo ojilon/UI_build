@@ -4,7 +4,7 @@
  *   odin build odin/ffi -build-mode:shared -out:libuibuild
  *
  * The functions below expose the canonical counter example (the same view
- * as examples/counter) so hosts can embed the Odin layout/hit logic without
+ * as examples/counter-native) so hosts can embed the Odin layout/hit logic without
  * linking Odin app code directly. Widget-general versions grow from here:
  * the pattern is (1) build an app+view on the Odin side, (2) export small
  * proc "c" wrappers with caller-owned buffers. See uib_c.odin.

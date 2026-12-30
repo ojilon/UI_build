@@ -8,12 +8,12 @@ Write-Host "== odin version =="
 odin version
 
 Write-Host "== check + test core library =="
-odin check odin/uib -no-entry-point
-odin test odin/uib
+odin check odin/ui -no-entry-point
+odin test odin/ui
 
 Write-Host "== build examples =="
-odin build odin/examples/counter -out:counter.exe
-odin build odin/examples/hello_window -out:hello_window.exe
+odin build odin/examples/counter-native -out:counter.exe
+odin build odin/examples/hello -out:hello_window.exe
 
 Write-Host "== build C ABI shared library =="
 odin build odin/ffi -build-mode:shared -out:libuibuild

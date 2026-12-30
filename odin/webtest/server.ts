@@ -1,6 +1,6 @@
 // Dev server for the web test harness (Node >= 22, type stripping on).
 // Serves the built harness and regenerates nothing: scene.json in this
-// directory is produced by the Odin core (`odin run ../examples/scene_dump`)
+// directory is produced by the Odin core (`odin run ../examples/scene-dump`)
 // and committed, so the harness previews exactly what Odin lays out.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
