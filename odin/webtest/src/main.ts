@@ -2,7 +2,7 @@
 // Odin core writes) onto a Canvas, with live interaction mirrored from the
 // Odin examples/tests. Purpose: evaluate and iterate on the PC UI library
 // on any OS — including this sandbox — without a Windows machine. The
-// native path (odin/platform_windows) paints the identical command list
+// native path (odin/internal/platform) paints the identical command list
 // with GDI; parity is kept by the shared numbers in scene.ts and the Odin
 // layout tests.
 
@@ -108,8 +108,8 @@ function render(): void {
     .join("\n");
   statusEl.textContent =
     mode === "counter"
-      ? `Counter (Odin port): count = ${count}. Click the buttons, or use ↑ / ↓. Reset enables above 0 — same rule as odin/uib.`
-      : `Form: click the checkbox, drag the slider, click the input and type. State mirrors odin/uib tests.`;
+      ? `Counter (Odin port): count = ${count}. Click the buttons, or use ↑ / ↓. Reset enables above 0 — same rule as odin/ui.`
+      : `Form: click the checkbox, drag the slider, click the input and type. State mirrors odin/ui tests.`;
 }
 
 function canvasPoint(ev: MouseEvent): { x: number; y: number } {

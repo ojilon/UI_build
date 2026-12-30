@@ -6,7 +6,7 @@ name: odin-port
 # the active path. Triggers only when the Odin tree (or this file) changes.
 on:
   push:
-    branches: [main, "arena/**", "odin/**"]
+    branches: [main, "arena/**", "odin/**", "restructure/**"]
     paths:
       - "odin/**"
       - ".github/workflows/odin.yml"
@@ -41,18 +41,18 @@ jobs:
       - name: Check core library
         shell: bash
         run: |
-          rc=0; odin check odin/uib -no-entry-point > check.log 2>&1 || rc=$?
+          rc=0; odin check odin/ui -no-entry-point > check.log 2>&1 || rc=$?
           cat check.log
-          { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### odin check odin/ui'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
           exit $rc
 
       - name: Test core library
         shell: bash
         run: |
-          rc=0; odin test odin/uib > test.log 2>&1 || rc=$?
+          rc=0; odin test odin/ui > test.log 2>&1 || rc=$?
           cat test.log
-          { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### odin test odin/ui'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 test.log | sed 's/^/::error::odin-test: /'; fi
           exit $rc
 
@@ -60,8 +60,8 @@ jobs:
         shell: bash
         run: |
           rc=0
-          odin build odin/examples/counter -out:counter.exe > build.log 2>&1 || rc=$?
-          odin build odin/examples/hello_window -out:hello_window.exe >> build.log 2>&1 || rc=$?
+          odin build odin/examples/counter-native -out:counter.exe > build.log 2>&1 || rc=$?
+          odin build odin/examples/hello -out:hello_window.exe >> build.log 2>&1 || rc=$?
           cat build.log
           { echo '### odin build examples'; echo '```'; cat build.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 build.log | sed 's/^/::error::odin-build-examples: /'; fi
@@ -79,7 +79,7 @@ jobs:
       - name: Regenerate scene.json and compare with the committed copy
         shell: pwsh
         run: |
-          odin run odin/examples/scene_dump > scene-generated.json
+          odin run odin/examples/scene-dump > scene-generated.json
           python -c "
           import json, sys
           a = json.load(open('odin/webtest/scene.json'))
@@ -121,18 +121,18 @@ jobs:
         shell: bash
         run: |
           odin version
-          rc=0; odin check odin/uib -no-entry-point > check.log 2>&1 || rc=$?
+          rc=0; odin check odin/ui -no-entry-point > check.log 2>&1 || rc=$?
           cat check.log
-          { echo '### odin check odin/uib'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### odin check odin/ui'; echo '```'; cat check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check.log | sed 's/^/::error::odin-check: /'; fi
           exit $rc
 
       - name: Test core library
         shell: bash
         run: |
-          rc=0; odin test odin/uib > test.log 2>&1 || rc=$?
+          rc=0; odin test odin/ui > test.log 2>&1 || rc=$?
           cat test.log
-          { echo '### odin test odin/uib'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### odin test odin/ui'; echo '```'; cat test.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 test.log | sed 's/^/::error::odin-test: /'; fi
           exit $rc
 
@@ -140,18 +140,18 @@ jobs:
         shell: bash
         run: |
           : > check2.log; rc=0
-          for pkg in odin/platform_windows odin/examples/counter odin/examples/scene_dump odin/ffi; do
+          for pkg in odin/internal/platform odin/examples/counter-native odin/examples/hello odin/examples/scene-dump odin/ffi; do
             echo "== odin check $pkg" >> check2.log
             odin check "$pkg" -no-entry-point >> check2.log 2>&1 || rc=$?
           done
           cat check2.log
-          { echo '### odin check platform_windows+examples+ffi'; echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### odin check internal/platform+examples+ffi'; echo '```'; cat check2.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ $rc -ne 0 ]; then head -50 check2.log | sed 's/^/::error::odin-check-pkgs: /'; fi
           exit $rc
 
       - name: Regenerate scene.json and compare
         run: |
-          odin run odin/examples/scene_dump > scene-generated.json
+          odin run odin/examples/scene-dump > scene-generated.json
           python3 -c "
           import json, sys
           a = json.load(open('odin/webtest/scene.json'))
@@ -196,21 +196,21 @@ jobs:
         run: |
           python3 -c "
           import xml.etree.ElementTree as ET, glob, sys
-          files = glob.glob('odin/android/**/*.xml', recursive=True)
+          files = glob.glob('odin/internal/mobile/android/**/*.xml', recursive=True)
           assert files, 'no android xml found'
           for f in files: ET.parse(f)
           print(f'{len(files)} XML files OK')
           "
 
   zig:
-    name: native_zig
+    name: native/zig
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install Zig (via PyPI ziglang wheel)
         run: pip install --user ziglang
       - name: Build + test Zig native module
-        working-directory: odin/native_zig
+        working-directory: odin/native/zig
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           python3 -m ziglang build test
